@@ -13,9 +13,9 @@ import (
 
 // excelData data
 type excelData map[string]struct {
-	Categories []string               `json:"categories"`
-	Values     [][]interface{}        `json:"values"`
-	DataMaps   map[string]interface{} `json:"dataMaps"`
+	Categories []string       `json:"categories"`
+	Values     [][]any        `json:"values"`
+	DataMaps   map[string]any `json:"dataMaps"`
 }
 
 type resp struct {
@@ -59,7 +59,7 @@ func excel(data *excelData, w io.Writer) error {
 	return f.Write(w)
 }
 
-func parse(w http.ResponseWriter, r io.ReadCloser, n int64, v interface{}) error {
+func parse(w http.ResponseWriter, r io.ReadCloser, n int64, v any) error {
 	bs, err := io.ReadAll(http.MaxBytesReader(w, r, n))
 	if err == nil {
 		if len(bs) <= 2 {

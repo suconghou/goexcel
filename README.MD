@@ -91,3 +91,11 @@ https://xuri.me/excelize/en/
 
 
 
+内存缓存模式
+
+
+前端 -> 新标签 GET/POST 后端接口-> POST 服务，拿到fileurl，302 让前端跳转
+
+
+智能化导出服务
+
