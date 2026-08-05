@@ -30,6 +30,10 @@ func Export(w http.ResponseWriter, r *http.Request, match []string) error {
 		_, err = util.JSONPut(w, resp{-1, err.Error()})
 		return err
 	}
+	if data == nil {
+		util.JSONPut(w, resp{-1, "bad request"})
+		return nil
+	}
 	return excel(data, w)
 }
 
